@@ -13,6 +13,7 @@ const game = new Phaser.Game({
   height: GAME_HEIGHT,
   backgroundColor: '#91ddff',
   antialias: true,
+  input: { activePointers: 3 },
   physics: {
     default: 'arcade',
     arcade: {

@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
-import { createArt, drawBackdrop } from '../art';
+import { createArt } from '../art';
 import { GAME_HEIGHT, GAME_WIDTH, HIGH_SCORE_KEY } from '../config';
+
+import { stages } from '../levels';
+import { drawSky, island } from '../worldArt';
 
 function addButton(
   scene: Phaser.Scene,
@@ -40,7 +43,11 @@ export class MenuScene extends Phaser.Scene {
 
   create(): void {
     createArt(this);
-    drawBackdrop(this);
+    drawSky(this, stages[0], 0);
+    island(this, 480, 298, 176, stages[0].accent, 'stone');
+    this.add.text(480, 174, 'Enciende los cinco faros', {
+      fontFamily: 'Trebuchet MS', fontSize: '22px', color: '#ffe2a0'
+    }).setOrigin(0.5);
     this.cameras.main.setBounds(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
     const hero = this.add.image(GAME_WIDTH / 2, 267, 'hero-idle').setScale(1.35);
@@ -62,12 +69,12 @@ export class MenuScene extends Phaser.Scene {
       fontSize: '52px',
       color: '#fff1a4',
       fontStyle: 'bold',
-      stroke: '#a2543e',
+      stroke: '#293450',
       strokeThickness: 10,
-      shadow: { color: '#653d50', blur: 0, offsetX: 0, offsetY: 7, fill: true }
+      shadow: { color: '#121f37', blur: 0, offsetX: 0, offsetY: 7, fill: true }
     }).setOrigin(0.5);
 
-    const card = this.add.rectangle(GAME_WIDTH / 2, 410, 460, 220, 0x28557a, 0.86)
+    const card = this.add.rectangle(GAME_WIDTH / 2, 410, 400, 199, 0x152639, 0.90)
       .setStrokeStyle(5, 0xffffff);
     card.setDepth(0);
     const best = Number(localStorage.getItem(HIGH_SCORE_KEY) ?? '0');
@@ -88,7 +95,7 @@ export class MenuScene extends Phaser.Scene {
     const panel = this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 550, 270, 0x28557a)
       .setStrokeStyle(5, 0xffffff);
     const copy = this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 16,
-      '← →  o  A / D     moverse\n↑  W  o  ESPACIO     saltar\nESC  o  botón II     pausar\n\n¡Atrapa estrellas y evita a los bichitos!', {
+      '← → o A / D para moverte\n↑, W o Espacio para saltar · Esc para pausar\n\nReúne las estrellas que pide el faro y entra.\nLas estrellas extra mejoran tu récord.', {
         fontFamily: 'Trebuchet MS, sans-serif',
         fontSize: '22px',
         color: '#ffffff',

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { drawBackdrop } from '../art';
+import { drawSky } from '../worldArt';
+import { stages } from '../levels';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 
 interface ResultData {
@@ -25,12 +26,12 @@ export class GameOverScene extends Phaser.Scene {
   }
 
   create(): void {
-    drawBackdrop(this);
+    drawSky(this, stages[this.result.level - 1], this.result.level - 1);
     this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 520, 365, 0x28557a, 0.93)
       .setStrokeStyle(5, 0xffffff);
-    this.add.text(GAME_WIDTH / 2, 135, this.result.won ? '¡VICTORIA!' : 'FIN DE LA PARTIDA', {
+    this.add.text(GAME_WIDTH / 2, 135, this.result.won ? '¡Cinco faros encendidos!' : 'FIN DE LA PARTIDA', {
       fontFamily: 'Trebuchet MS, sans-serif',
-      fontSize: this.result.won ? '43px' : '35px',
+      fontSize: this.result.won ? '34px' : '35px',
       color: this.result.won ? '#fff1a4' : '#fff8df',
       fontStyle: 'bold',
       stroke: '#684b60',

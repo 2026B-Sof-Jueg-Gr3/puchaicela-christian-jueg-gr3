@@ -25,11 +25,13 @@ npm run build
 
 Vite escribe el sitio de producción en `dist/`. El comando de compilación ejecuta primero TypeScript en modo estricto.
 
+Diseño, mapas y progresión en el [Game Design Document](GDD.md).
+
 ## Controles
 
 - Escritorio: ← / → o A / D para moverse; ↑, W o Espacio para saltar; Esc o el botón II para pausar.
 - Táctil: botones grandes en pantalla para moverse y saltar.
-- Recoge las ocho estrellas de cada nivel; evita los bichitos y no caigas. Hay tres vidas y cinco niveles. El récord se guarda en `localStorage`.
+- Activa el faro de cada mapa con 5, 5, 6, 6 y 7 estrellas respectivamente y entra en el aro. Hay ocho estrellas por mapa, tres vidas compartidas, resortes y cristal quebradizo. Las estrellas extra mejoran el récord local.
 - El menú ofrece instrucciones, y las pantallas de pausa y resultados tienen botones funcionales para reanudar, volver al menú y volver a jugar.
 
 La música empieza después de iniciar una partida, cuando el navegador permite audio. No hay archivos de recursos que descargar.

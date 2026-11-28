@@ -1,4 +1,4 @@
-export type SoundEffect = 'jump' | 'collect' | 'hit';
+export type SoundEffect = 'jump' | 'collect' | 'hit' | 'spring' | 'beacon';
 
 export class GameAudio {
   private context: AudioContext | null = null;
@@ -21,7 +21,9 @@ export class GameAudio {
     const sounds: Record<SoundEffect, [number, number, OscillatorType]> = {
       jump: [390, 0.12, 'triangle'],
       collect: [880, 0.18, 'sine'],
-      hit: [145, 0.28, 'sawtooth']
+      hit: [145, 0.28, 'sawtooth'],
+      spring: [560, 0.22, 'triangle'],
+      beacon: [1046.5, 0.48, 'sine']
     };
     const [frequency, duration, waveform] = sounds[effect];
     this.tone(frequency, duration, 0.09, waveform);

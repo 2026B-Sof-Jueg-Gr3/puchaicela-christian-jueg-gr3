@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from './config';
 
 function makeHero(scene: Phaser.Scene, key: string, pose: 'idle' | 'runA' | 'runB' | 'jump' | 'fall'): void {
   const g = scene.make.graphics({ x: 0, y: 0 });
@@ -118,44 +117,5 @@ export function createArt(scene: Phaser.Scene): void {
       frameRate: 8,
       repeat: -1
     });
-  }
-}
-
-export function drawBackdrop(scene: Phaser.Scene): void {
-  scene.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x8ddcff).setDepth(-100);
-  scene.add.circle(790, 105, 64, 0xfff4a3, 0.42).setDepth(-95);
-  scene.add.circle(790, 105, 43, 0xfff8c6, 0.92).setDepth(-94);
-
-  const far = scene.add.graphics().setDepth(-92).setScrollFactor(0.12);
-  far.fillStyle(0x96c9ee, 1);
-  far.fillPoints([
-    new Phaser.Geom.Point(0, 390), new Phaser.Geom.Point(115, 232),
-    new Phaser.Geom.Point(252, 390), new Phaser.Geom.Point(395, 205),
-    new Phaser.Geom.Point(556, 390), new Phaser.Geom.Point(700, 248),
-    new Phaser.Geom.Point(850, 390), new Phaser.Geom.Point(960, 260),
-    new Phaser.Geom.Point(960, GAME_HEIGHT), new Phaser.Geom.Point(0, GAME_HEIGHT)
-  ], true);
-  const near = scene.add.graphics().setDepth(-91).setScrollFactor(0.22);
-  near.fillStyle(0x76b8d6, 0.7);
-  near.fillPoints([
-    new Phaser.Geom.Point(0, 440), new Phaser.Geom.Point(160, 330),
-    new Phaser.Geom.Point(315, 440), new Phaser.Geom.Point(500, 300),
-    new Phaser.Geom.Point(670, 440), new Phaser.Geom.Point(820, 325),
-    new Phaser.Geom.Point(960, 438), new Phaser.Geom.Point(960, GAME_HEIGHT),
-    new Phaser.Geom.Point(0, GAME_HEIGHT)
-  ], true);
-  for (const cloud of [
-    { x: 145, y: 130, scale: 1 },
-    { x: 480, y: 95, scale: 0.72 },
-    { x: 680, y: 190, scale: 0.58 }
-  ]) {
-    const puff = scene.add.container(cloud.x, cloud.y).setDepth(-90).setScrollFactor(0.1);
-    puff.add([
-      scene.add.ellipse(-27, 4, 48, 25, 0xffffff, 0.76),
-      scene.add.ellipse(0, -6, 54, 34, 0xffffff, 0.86),
-      scene.add.ellipse(29, 4, 43, 24, 0xffffff, 0.76),
-      scene.add.ellipse(1, 11, 67, 20, 0xffffff, 0.9)
-    ]);
-    puff.setScale(cloud.scale);
   }
 }
